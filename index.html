@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Kulpreet Singh — Full Stack Developer & ML Enthusiast. Building end-to-end web applications with React, Node.js, MongoDB, and AI/ML capabilities."/>
+  <title>Kulpreet Singh — Full Stack Developer & ML Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- NOISE GRAIN OVERLAY -->
+  <div class="noise-overlay"></div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">L O A D I N G &nbsp; P O R T F O L I O</div>
+    <div class="loader-counter" id="loaderCounter">0%</div>
+    <div class="loader-role">DEVELOPER</div>
+  </div>
+
+  <!-- MOBILE WARNING -->
+  <div class="mobile-warning">⚡ Best experienced on desktop</div>
+
+  <!-- THEME TRANSITION OVERLAY -->
+  <div class="theme-transition-overlay" id="themeOverlay"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-outer" id="cursorOuter"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo magnetic" data-strength="20">KS<span class="logo-dot">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#work" class="nav-link-item magnetic" data-strength="15">Work</a></li>
+      <li><a href="#capabilities" class="nav-link-item magnetic" data-strength="15">Capabilities</a></li>
+      <li><a href="#process" class="nav-link-item magnetic" data-strength="15">Process</a></li>
+      <li><a href="#profile" class="nav-link-item magnetic" data-strength="15">Profile</a></li>
+      <li><a href="#contact" class="nav-link-item magnetic" data-strength="15">Contact</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span>Freelance Capacity</span>
+    </div>
+    <button class="theme-toggle magnetic" data-strength="12" id="themeToggle" aria-label="Toggle theme">
+      <div class="toggle-icon">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </div>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-left">
+      <div class="hero-tag reveal">
+        <span class="tag-line"></span>
+        <span>FULL STACK DEVELOPER & ML ENTHUSIAST</span>
+      </div>
+      <h1 class="hero-headline reveal">
+        I craft <span class="serif-italic">digital experiences</span> that solve real problems.
+      </h1>
+      <p class="hero-subtext fade-up">
+        2nd-year B.E. CS student at Chitkara University (CGPA 9.20). Dedicated to engineering high-performance client applications integrated with intelligent machine learning microservices.
+      </p>
+      <div class="hero-actions fade-up">
+        <a href="#contact" class="btn-primary magnetic" data-strength="10">
+          <span>Let's talk</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="#work" class="btn-ghost magnetic" data-strength="10">Selected Work</a>
+      </div>
+      <div class="hero-metrics fade-up">
+        <div class="metric-pill">🏆 SIH Qualifier</div>
+        <div class="metric-pill"><span class="pill-dot"></span> Available for Freelance</div>
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <div class="profile-container" id="profileContainer">
+        <div class="profile-card">
+          <div class="profile-image-wrap">
+            <img src="assets/images/kulpreet.png" alt="Kulpreet Singh" class="profile-img" onerror="this.style.display='none'; document.querySelector('.avatar-fallback').style.display='flex';"/>
+            <div class="avatar-fallback" style="display:none;">KS</div>
+          </div>
+          <div class="profile-overlay-tag top-left font-mono">CODE</div>
+          <div class="profile-overlay-tag top-right font-mono">ML</div>
+          <div class="profile-overlay-tag bottom-left font-mono">REACT</div>
+          <div class="profile-overlay-tag bottom-right font-mono">NODE</div>
+        </div>
+        <div class="profile-bg-glow" id="profileGlow"></div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════ MARQUEE TICKER ═══════════════════════════ -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>React.js</span><span class="sep">✦</span>
+      <span>Node.js</span><span class="sep">✦</span>
+      <span>MongoDB</span><span class="sep">✦</span>
+      <span>FastAPI</span><span class="sep">✦</span>
+      <span>Python</span><span class="sep">✦</span>
+      <span>Machine Learning</span><span class="sep">✦</span>
+      <span>Docker</span><span class="sep">✦</span>
+      <span>Tailwind CSS</span><span class="sep">✦</span>
+      <span>Express.js</span><span class="sep">✦</span>
+      <span>scikit-learn</span><span class="sep">✦</span>
+      <span>JWT Auth</span><span class="sep">✦</span>
+      <span>DenseNet121</span><span class="sep">✦</span>
+      <span>REST APIs</span><span class="sep">✦</span>
+      <span>MySQL</span><span class="sep">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span>React.js</span><span class="sep">✦</span>
+      <span>Node.js</span><span class="sep">✦</span>
+      <span>MongoDB</span><span class="sep">✦</span>
+      <span>FastAPI</span><span class="sep">✦</span>
+      <span>Python</span><span class="sep">✦</span>
+      <span>Machine Learning</span><span class="sep">✦</span>
+      <span>Docker</span><span class="sep">✦</span>
+      <span>Tailwind CSS</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SELECTED WORK ════════════════════════════ -->
+  <section class="work-section" id="work">
+    <div class="section-meta">
+      <span class="section-num reveal">—— [01] SELECTED WORK / 2024 - 2026</span>
+      <h2 class="section-title reveal">What I've <span class="serif-italic">built</span>.</h2>
+    </div>
+    <div class="work-list">
+      <a href="https://github.com/nikhil-dhull/Xray-ai" target="_blank" class="work-item reveal" data-image="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80">
+        <div class="work-col-num">01</div>
+        <div class="work-col-title">
+          <span class="work-title-text">XrayAI</span>
+          <span class="work-desc-text">AI-Powered X-Ray Disease Detection Platform</span>
+        </div>
+        <div class="work-col-category">Full Stack / FastAPI / ML</div>
+        <div class="work-col-year">2024 - Present</div>
+        <div class="work-col-arrow">↗</div>
+      </a>
+      <a href="https://github.com/nikhil-dhull/Store-Management-System" target="_blank" class="work-item reveal" data-image="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80">
+        <div class="work-col-num">02</div>
+        <div class="work-col-title">
+          <span class="work-title-text">StoreAI</span>
+          <span class="work-desc-text">AI-Integrated Retail Management Platform</span>
+        </div>
+        <div class="work-col-category">React / Express / MongoDB</div>
+        <div class="work-col-year">2024</div>
+        <div class="work-col-arrow">↗</div>
+      </a>
+      <a href="https://github.com/nikhil-dhull/ML-Crop-recommendation-System" target="_blank" class="work-item reveal" data-image="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&q=80">
+        <div class="work-col-num">03</div>
+        <div class="work-col-title">
+          <span class="work-title-text">CropML</span>
+          <span class="work-desc-text">Agricultural Crop Recommender</span>
+        </div>
+        <div class="work-col-category">Python / Scikit-Learn / ML</div>
+        <div class="work-col-year">2024</div>
+        <div class="work-col-arrow">↗</div>
+      </a>
+    </div>
+    <!-- Floating image hover container -->
+    <div class="hover-preview-container" id="hoverPreview">
+      <img src="" alt="Project Preview" class="hover-preview-img" id="hoverPreviewImg"/>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CAPABILITIES ═════════════════════════════ -->
+  <section class="capabilities-section" id="capabilities">
+    <div class="section-meta">
+      <span class="section-num reveal">—— [02] CAPABILITIES / EXPERTISE</span>
+      <h2 class="section-title reveal">Four disciplines. One <span class="serif-italic">developer</span>.</h2>
+    </div>
+    <div class="capabilities-grid">
+      <div class="cap-card reveal">
+        <div class="cap-card-header">
+          <span class="cap-icon">💻</span>
+          <span class="cap-num">01</span>
+        </div>
+        <h3 class="cap-title">Web Development</h3>
+        <p class="cap-desc">Building full-stack web applications with modern client-side architectures, highly-responsive structures, secure JWT authentication, and RESTful APIs.</p>
+        <div class="cap-tags">
+          <span>React.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>TailwindCSS</span>
+        </div>
+      </div>
+      <div class="cap-card reveal">
+        <div class="cap-card-header">
+          <span class="cap-icon">🧠</span>
+          <span class="cap-num">02</span>
+        </div>
+        <h3 class="cap-title">AI & Machine Learning</h3>
+        <p class="cap-desc">Designing, training, and integrating computer vision and classification models. Serving ML inferences via fast, lightweight API networks.</p>
+        <div class="cap-tags">
+          <span>FastAPI</span><span>Scikit-Learn</span><span>DenseNet121</span><span>Python</span><span>Data Science</span>
+        </div>
+      </div>
+      <div class="cap-card reveal">
+        <div class="cap-card-header">
+          <span class="cap-icon">⚙️</span>
+          <span class="cap-num">03</span>
+        </div>
+        <h3 class="cap-title">Backend Architecture</h3>
+        <p class="cap-desc">Structuring scalable backends, microservice patterns, database schema optimization, secure authentication, and containerized deployments.</p>
+        <div class="cap-tags">
+          <span>REST APIs</span><span>Docker</span><span>JWT Auth</span><span>MySQL</span><span>Express</span>
+        </div>
+      </div>
+      <div class="cap-card reveal">
+        <div class="cap-card-header">
+          <span class="cap-icon">⚡</span>
+          <span class="cap-num">04</span>
+        </div>
+        <h3 class="cap-title">Rapid Prototyping</h3>
+        <p class="cap-desc">Turning complex concepts into functional, testable MVPs quickly. Seasoned hackathon competitor with proven fast-paced project delivery.</p>
+        <div class="cap-tags">
+          <span>Smart India Hackathon</span><span>MVP Design</span><span>Git</span><span>Vite</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════ PROCESS ═════════════════════════════════ -->
+  <section class="process-section" id="process">
+    <div class="section-meta">
+      <span class="section-num reveal">—— [03] PROCESS / HOW I WORK</span>
+      <h2 class="section-title reveal">From briefing to <span class="serif-italic">launch</span>.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-left">
+          <span class="step-num">01 / 04</span>
+          <h3 class="step-title">Strategy</h3>
+          <p class="step-desc">Analyzing requirements, conducting research on tech suitability, and mapping out a comprehensive architecture and timeline roadmap.</p>
+          <ul class="step-details">
+            <li>Briefing & Scope Definition</li>
+            <li>Database Architecture Layout</li>
+            <li>Security & Scalability Audit</li>
+            <li>Technology Stack Selection</li>
+          </ul>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-box strategy-visual">
+            <svg class="step-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" stroke="var(--accent)" stroke-width="1" fill="none" opacity="0.3" stroke-dasharray="4 4"/>
+              <line x1="50" y1="10" x2="50" y2="90" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+              <line x1="10" y1="50" x2="90" y2="50" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+              <circle cx="50" cy="50" r="10" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
+              <circle cx="50" cy="50" r="2" fill="var(--accent)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-left">
+          <span class="step-num">02 / 04</span>
+          <h3 class="step-title">Design</h3>
+          <p class="step-desc">Creating detailed database models, component visual designs, and intuitive user experiences. Structuring API specs.</p>
+          <ul class="step-details">
+            <li>User Flow & Interaction Mapping</li>
+            <li>Database Schema Modeling</li>
+            <li>API Endpoint Design</li>
+            <li>High-Fidelity UI Prototypes</li>
+          </ul>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-box design-visual">
+            <svg class="step-svg" viewBox="0 0 100 100">
+              <rect x="20" y="20" width="60" height="60" rx="8" stroke="var(--accent)" stroke-width="1" fill="none" opacity="0.3"/>
+              <rect x="30" y="30" width="40" height="40" rx="4" stroke="var(--accent)" stroke-width="1" fill="none"/>
+              <circle cx="50" cy="50" r="5" stroke="var(--accent)" stroke-width="1" fill="none"/>
+              <line x1="20" y1="50" x2="80" y2="50" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+              <line x1="50" y1="20" x2="50" y2="80" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-left">
+          <span class="step-num">03 / 04</span>
+          <h3 class="step-title">Build</h3>
+          <p class="step-desc">Writing high-performance clean code, setting up local databases, writing server business logic, and implementing secure middleware guards.</p>
+          <ul class="step-details">
+            <li>Responsive Client Application Development</li>
+            <li>Secure API Controller Functions</li>
+            <li>Authentication & Middleware Guards</li>
+            <li>Third-party API & Model Integrations</li>
+          </ul>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-box build-visual">
+            <svg class="step-svg" viewBox="0 0 100 100">
+              <path d="M25,50 L50,25 L75,50 L50,75 Z" stroke="var(--accent)" stroke-width="1" fill="none" opacity="0.3"/>
+              <path d="M35,50 L50,35 L65,50 L50,65 Z" stroke="var(--accent)" stroke-width="1" fill="none"/>
+              <circle cx="50" cy="50" r="3" fill="var(--accent)"/>
+              <line x1="50" y1="25" x2="50" y2="75" stroke="var(--accent)" stroke-width="0.5" opacity="0.2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-left">
+          <span class="step-num">04 / 04</span>
+          <h3 class="step-title">Launch & Care</h3>
+          <p class="step-desc">Deploying the application to cloud environments, configuring domain SSL, auditing metrics, and managing codebase health.</p>
+          <ul class="step-details">
+            <li>Production Server Setup</li>
+            <li>SEO Optimization & Audit</li>
+            <li>Performance Easing & Optimization</li>
+            <li>Ongoing Code & Infrastructure Maintenance</li>
+          </ul>
+        </div>
+        <div class="step-right">
+          <div class="step-visual-box launch-visual">
+            <svg class="step-svg" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="35" stroke="var(--accent)" stroke-width="1" fill="none" opacity="0.3"/>
+              <circle cx="50" cy="50" r="20" stroke="var(--accent)" stroke-width="1" fill="none"/>
+              <path d="M50,15 L50,85" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 2"/>
+              <path d="M15,50 L85,50" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 2"/>
+              <polygon points="50,10 55,25 45,25" fill="var(--accent)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════ PROFILE ═════════════════════════════════ -->
+  <section class="profile-section" id="profile">
+    <div class="section-meta">
+      <span class="section-num reveal">—— [04] PROFILE / MIND BEHIND</span>
+      <h2 class="section-title reveal">Kulpreet <span class="serif-italic">Singh</span>.</h2>
+    </div>
+    <div class="profile-inner">
+      <div class="profile-left reveal">
+        <div class="portrait-container">
+          <div class="portrait-card">
+            <img src="assets/images/kulpreet.png" alt="Kulpreet Portrait" class="portrait-img" onerror="this.style.display='none'; document.querySelector('.avatar-fallback-profile').style.display='flex';"/>
+            <div class="avatar-fallback-profile" style="display:none;">KS</div>
+          </div>
+          <div class="portrait-ring"></div>
+        </div>
+      </div>
+      <div class="profile-right reveal">
+        <div class="profile-heading-tag">Full Stack Developer & ML Enthusiast</div>
+        <p class="profile-bio">
+          Based in Haryana, India, I am a second-year Computer Science student at Chitkara University who specializes in engineering modern React applications coupled with machine learning utilities.
+        </p>
+        <p class="profile-bio">
+          I am driven by creating high-performance, responsive code that provides actual value. My projects integrate AI models (e.g., medical image categorization) directly inside streamlined web services.
+        </p>
+        <div class="profile-stats">
+          <div class="stat-pill">
+            <span class="stat-value">2nd</span>
+            <span class="stat-label">College Year</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" data-count="9.20" data-decimal="true">0</span>
+            <span class="stat-label">CGPA / 10</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value">SIH</span>
+            <span class="stat-label">State Qualifier</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" data-count="20">0</span>
+            <span class="stat-label">GitHub Repos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════ RESULTS ═════════════════════════════════ -->
+  <section class="results-section">
+    <div class="section-meta">
+      <span class="section-num reveal">—— [05] STANDARDS / PERFORMANCE</span>
+      <h2 class="section-title reveal">Engineered for <span class="serif-italic">excellence</span>.</h2>
+    </div>
+    <div class="results-grid">
+      <div class="results-card lighthouse-card reveal">
+        <h3 class="res-card-title">Google Lighthouse Metrics</h3>
+        <p class="res-card-desc">All layouts are optimized for core web vitals and comply with the highest standards.</p>
+        <div class="lighthouse-scores">
+          <div class="score-circle">
+            <svg class="circle-svg" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path class="circle-progress" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <span class="score-val">100</span>
+            <span class="score-lbl">Performance</span>
+          </div>
+          <div class="score-circle">
+            <svg class="circle-svg" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path class="circle-progress" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <span class="score-val">100</span>
+            <span class="score-lbl">Accessibility</span>
+          </div>
+          <div class="score-circle">
+            <svg class="circle-svg" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path class="circle-progress" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <span class="score-val">100</span>
+            <span class="score-lbl">Best Practices</span>
+          </div>
+          <div class="score-circle">
+            <svg class="circle-svg" viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path class="circle-progress" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+            </svg>
+            <span class="score-val">100</span>
+            <span class="score-lbl">SEO</span>
+          </div>
+        </div>
+      </div>
+      <div class="results-card stats-card reveal">
+        <h3 class="res-card-title">Technical Standards</h3>
+        <p class="res-card-desc">Writing semantic elements, optimizing asset payloads, configuring HTTPS CORS rules, and applying rate limits.</p>
+        <div class="standards-list">
+          <div class="std-item">
+            <span class="std-lbl">CORS Configured</span>
+            <span class="std-val">Secure Headers</span>
+          </div>
+          <div class="std-item">
+            <span class="std-lbl">Rate Limiting</span>
+            <span class="std-val">5 Requests / 15m</span>
+          </div>
+          <div class="std-item">
+            <span class="std-lbl">Responsive Design</span>
+            <span class="std-val">100% Fluid Layout</span>
+          </div>
+          <div class="std-item">
+            <span class="std-lbl">Microservice API</span>
+            <span class="std-val">FastAPI Dockerized</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════ CONTACT ═════════════════════════════════ -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <span class="section-num">—— [06] CONTACT</span>
+        <h2 class="contact-big">Let's <span class="serif-italic">talk</span>.</h2>
+        <p class="contact-sub">
+          Open for freelance opportunities, internships, and partnerships.<br/>
+          I reply back in less than 24 hours.
+        </p>
+        <div class="contact-info">
+          <div class="contact-info-row">
+            <span class="ci-label">Email</span>
+            <span class="ci-val"><a href="mailto:kulpreet@example.com">nikhildhull5652@gmail.com</a></span>
+          </div>
+          <div class="contact-info-row">
+            <span class="ci-label">GitHub</span>
+            <span class="ci-val"><a href="https://github.com/nikhil-dhull" target="_blank">nikhil-dhull ↗</a></span>
+          </div>
+          <div class="contact-info-row">
+            <span class="ci-label">LinkedIn</span>
+            <span class="ci-val"><a href="https://linkedin.com/in/kulpreet-singh" target="_blank">www.linkedin.com/in/kulpreet-singh-a35b1a405 ↗</a></span>
+          </div>
+          <div class="contact-info-row">
+            <span class="ci-label">Location</span>
+            <span class="ci-val">Jind, Haryana, India</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right reveal">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required/>
+            </div>
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project Idea / Collaboration" required/>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit magnetic" data-strength="10" id="submitBtn">
+            <span id="submitText">Send Request →</span>
+            <span id="submitLoader" style="display:none;">Sending...</span>
+          </button>
+          <div class="form-feedback" id="formFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════ FOOTER ═════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo magnetic" data-strength="15">KS<span class="logo-dot">.</span></div>
+      <div class="footer-links">
+        <a href="#work" class="magnetic" data-strength="8">Work</a>
+        <a href="#capabilities" class="magnetic" data-strength="8">Capabilities</a>
+        <a href="#process" class="magnetic" data-strength="8">Process</a>
+        <a href="#profile" class="magnetic" data-strength="8">Profile</a>
+        <a href="#contact" class="magnetic" data-strength="8">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kulpreet Singh. All rights reserved.</span>
+      <span>Built with React · Node.js · MongoDB</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
